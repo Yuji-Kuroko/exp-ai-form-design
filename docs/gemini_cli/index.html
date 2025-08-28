@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>サンプルフォーム</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container mt-5">
+        <div id="form-container">
+            <h2 class="mb-4">登録フォーム</h2>
+            <form action="" method="GET">
+                <div class="mb-3">
+                    <label for="username" class="form-label">ユーザー名</label>
+                    <input type="text" class="form-control" id="username" name="username" required>
+                </div>
+                <div class="mb-3">
+                    <label for="password" class="form-label">パスワード</label>
+                    <input type="password" class="form-control" id="password" name="password" required>
+                </div>
+                <div class="mb-3">
+                    <label for="address" class="form-label">住所</label>
+                    <input type="text" class="form-control" id="address" name="address" required>
+                </div>
+                <div class="mb-3">
+                    <label for="phone_number" class="form-label">電話番号</label>
+                    <input type="tel" class="form-control" id="phone_number" name="phone_number" required>
+                </div>
+                <button type="submit" class="btn btn-primary">確認画面へ</button>
+            </form>
+        </div>
+
+        <div id="confirmation-container" class="d-none">
+            <h2 class="mb-4">入力内容の確認</h2>
+            <div class="card">
+                <div class="card-body">
+                    <dl class="row">
+                        <dt class="col-sm-3">ユーザー名</dt>
+                        <dd class="col-sm-9" id="confirm-username"></dd>
+
+                        <dt class="col-sm-3">パスワード</dt>
+                        <dd class="col-sm-9">********</dd>
+
+                        <dt class="col-sm-3">住所</dt>
+                        <dd class="col-sm-9" id="confirm-address"></dd>
+
+                        <dt class="col-sm-3">電話番号</dt>
+                        <dd class="col-sm-9" id="confirm-phone_number"></dd>
+                    </dl>
+                </div>
+            </div>
+            <a href="#" class="btn btn-success mt-4">送信</a>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const username = params.get('username');
+
+            if (username) {
+                // GETパラメータがある場合は確認画面を表示
+                document.getElementById('form-container').classList.add('d-none');
+                document.getElementById('confirmation-container').classList.remove('d-none');
+
+                document.getElementById('confirm-username').textContent = username;
+                document.getElementById('confirm-address').textContent = params.get('address');
+                document.getElementById('confirm-phone_number').textContent = params.get('phone_number');
+            }
+        });
+    </script>
+</body>
+</html>
