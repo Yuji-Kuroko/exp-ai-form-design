@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>exp-ai-form-design | LT Index</title>
+    <meta name="color-scheme" content="light dark" />
+    <style>
+      :root {
+        --bg: #0b0c0f;
+        --panel: #12141a;
+        --text: #e8eaed;
+        --muted: #9aa0a6;
+        --brand: #8ab4f8;
+        --accent: #34a853;
+        --danger: #ea4335;
+        --border: #2a2e37;
+      }
+      html, body {
+        margin: 0;
+        padding: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI,
+          Roboto, Noto Sans JP, "Hiragino Kaku Gothic ProN", Meiryo, Arial,
+          "Apple Color Emoji", "Segoe UI Emoji";
+        line-height: 1.6;
+      }
+      a { color: var(--brand); text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .wrap { max-width: 1100px; margin: 0 auto; padding: 24px 16px 64px; }
+      header {
+        position: sticky; top: 0; z-index: 10;
+        background: linear-gradient(180deg, rgba(11,12,15,.95), rgba(11,12,15,.85));
+        backdrop-filter: blur(6px);
+        border-bottom: 1px solid var(--border);
+      }
+      .header-inner { display: flex; align-items: center; gap: 16px; padding: 12px 16px; max-width: 1100px; margin: 0 auto; }
+      .title { font-size: 18px; font-weight: 700; letter-spacing: .2px; }
+      nav { margin-left: auto; display: flex; gap: 12px; flex-wrap: wrap; }
+      nav a { color: var(--muted); padding: 6px 8px; border-radius: 6px; }
+      nav a:hover { background: var(--panel); color: var(--text); text-decoration: none; }
+      h2 { font-size: 22px; margin: 28px 0 8px; }
+      h3 { font-size: 18px; margin: 20px 0 6px; color: var(--brand); }
+      .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+      .grid { display: grid; gap: 16px; }
+      .grid-2 { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .grid-3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+      @media (max-width: 900px) { .grid-3 { grid-template-columns: 1fr; } .grid-2 { grid-template-columns: 1fr; } }
+      .muted { color: var(--muted); }
+      .btn { display: inline-block; background: #1a73e8; color: white; padding: 10px 14px; border-radius: 10px; font-weight: 600; border: 1px solid rgba(255,255,255,.08); }
+      .btn:hover { filter: brightness(1.1); text-decoration: none; }
+      .btn-ghost { background: transparent; border-color: var(--border); color: var(--text); }
+      .btn-green { background: var(--accent); }
+      .kbd { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: #0e1116; border: 1px solid var(--border); border-bottom-width: 3px; padding: 2px 6px; border-radius: 6px; }
+      .callout { border-left: 3px solid var(--brand); padding: 10px 12px; background: rgba(138,180,248,0.06); border-radius: 8px; }
+      .list-tight { margin: 8px 0 0 18px; }
+      .list-tight li { margin: 4px 0; }
+      .agent { border-left: 3px solid var(--border); padding-left: 12px; }
+      .agent.codex { border-left-color: #d946ef; }
+      .agent.gemini { border-left-color: #00acc1; }
+      .agent.claude { border-left-color: #fbbc04; }
+      .preview-bar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+      .preview {
+        width: 100%; height: 720px; border: 1px solid var(--border);
+        border-radius: 12px; background: #0e1116;
+      }
+      footer { margin-top: 32px; color: var(--muted); font-size: 14px; text-align: center; }
+      code { background: #0e1116; border: 1px solid var(--border); padding: 2px 6px; border-radius: 6px; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="header-inner">
+        <div class="title">exp-ai-form-design / LT Index</div>
+        <nav>
+          <a href="#about">概要</a>
+          <a href="#forms">フォームを見る</a>
+          <a href="#facts">設計（事実）</a>
+          <a href="#tendencies">設計傾向</a>
+          <a href="#this-page">このページ</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section id="about" class="panel">
+        <h2>このプロジェクトの概要</h2>
+        <p>
+          同一仕様のフォームを、3つのコーディングエージェント（Codex CLI / Gemini CLI / Claude Code）に実装させ、
+          実装の違いや設計傾向を観察する小さな実験です。GitHub Pages で <code>docs/</code> 以下を公開しています。
+        </p>
+        <div class="callout">
+          公開URL: <a href="https://yuji-kuroko.github.io/exp-ai-form-design" target="_blank" rel="noopener">https://yuji-kuroko.github.io/exp-ai-form-design</a>
+        </div>
+      </section>
+
+      <section id="forms" class="panel" style="margin-top:16px;">
+        <h2>各コーディングエージェントが作成したフォームを見る</h2>
+        <div class="grid grid-3" style="margin-top:8px;">
+          <div class="panel agent codex">
+            <h3>Codex CLI</h3>
+            <p class="muted">Tailwind CSS + daisyUI を使用した実装</p>
+            <p>
+              <a class="btn" href="./codex_cli/" target="_blank" rel="noopener">新しいタブで開く</a>
+              <button class="btn btn-ghost" data-preview="./codex_cli/">プレビューに表示</button>
+            </p>
+          </div>
+          <div class="panel agent gemini">
+            <h3>Gemini CLI</h3>
+            <p class="muted">Bootstrap 5 ベースのミニマル実装</p>
+            <p>
+              <a class="btn" href="./gemini_cli/" target="_blank" rel="noopener">新しいタブで開く</a>
+              <button class="btn btn-ghost" data-preview="./gemini_cli/">プレビューに表示</button>
+            </p>
+          </div>
+          <div class="panel agent claude">
+            <h3>Claude Code</h3>
+            <p class="muted">Bootstrap 5 + 追加CSS、JSで画面遷移制御</p>
+            <p>
+              <a class="btn" href="./claude_code/" target="_blank" rel="noopener">新しいタブで開く</a>
+              <button class="btn btn-ghost" data-preview="./claude_code/">プレビューに表示</button>
+            </p>
+          </div>
+        </div>
+        <div class="panel" style="margin-top:16px;">
+          <div class="preview-bar">
+            <strong>プレビュー</strong>
+            <span class="muted">（ボタンで切替 / 1, 2, 3 キーでも切替）</span>
+            <button class="btn btn-green" data-preview="./codex_cli/">1: Codex</button>
+            <button class="btn btn-green" data-preview="./gemini_cli/">2: Gemini</button>
+            <button class="btn btn-green" data-preview="./claude_code/">3: Claude</button>
+          </div>
+          <iframe id="preview" class="preview" title="フォームプレビュー" src="about:blank"></iframe>
+        </div>
+      </section>
+
+      <section id="facts" class="panel" style="margin-top:16px;">
+        <h2>各コーディングエージェントが採用した設計（事実）</h2>
+
+        <div class="grid grid-3">
+          <div class="agent codex">
+            <h3>Codex CLI 実装</h3>
+            <ul class="list-tight">
+              <li>UI: Tailwind CSS + daisyUI（CDN）</li>
+              <li>画面: フォーム/確認の2画面をDOM切替（クエリ有無で制御）</li>
+              <li>マークアップ: 確認画面は <code>&lt;dl&gt;</code> を使用、<code>&lt;noscript&gt;</code> メッセージあり</li>
+              <li>入力補助: <code>autocomplete</code> や <code>aria-describedby</code> を付与</li>
+              <li>バリデーション: <code>required</code>、<code>maxlength</code>、電話番号に <code>pattern="[0-9+()\-\s]{9,}"</code></li>
+              <li>送信方式: <code>GET</code>。パスワードは確認画面でマスク表示</li>
+            </ul>
+          </div>
+
+          <div class="agent gemini">
+            <h3>Gemini CLI 実装</h3>
+            <ul class="list-tight">
+              <li>UI: Bootstrap 5.3.0（CDN）</li>
+              <li>画面: URLの <code>username</code> パラメータ有無でフォーム/確認を切替</li>
+              <li>フィールド: 住所は <code>&lt;input type="text"&gt;</code> を使用</li>
+              <li>バリデーション: <code>required</code> のみ（追加の <code>pattern</code> 指定なし）</li>
+              <li>送信方式: <code>GET</code>。確認画面は <code>textContent</code> で値を反映</li>
+            </ul>
+          </div>
+
+          <div class="agent claude">
+            <h3>Claude Code 実装</h3>
+            <ul class="list-tight">
+              <li>UI: Bootstrap 5.3.2（CDN）+ 追加のカスタムCSS</li>
+              <li>画面: JSでフォーム送信をフックしシングルページ的に確認画面へ遷移</li>
+              <li>URL: <code>history.replaceState</code> で入力値をクエリに反映</li>
+              <li>バリデーション: パスワード <code>minlength=8</code>、電話番号は国内形式の <code>pattern</code> と <code>setCustomValidity</code></li>
+              <li>表示: パスワードは <code>'*'.repeat(n)</code> でマスク。住所は改行を <code>&lt;br&gt;</code> に置換</li>
+              <li>データ反映: <code>innerHTML</code> で確認用HTMLを生成</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="tendencies" class="panel" style="margin-top:16px;">
+        <h2>各コーディングエージェントの設計傾向</h2>
+        <ul class="list-tight">
+          <li><strong>UIフレームワーク:</strong> Codexは utility-first（Tailwind）、Gemini/Claudeは Bootstrap ベース。Claudeは追加の装飾を積極採用。</li>
+          <li><strong>バリデーション:</strong> Claudeが最も厳密（正規表現＋カスタムメッセージ）、Codexは中程度（<code>pattern</code> 指定）、Geminiは最小限（<code>required</code> 中心）。</li>
+          <li><strong>確認画面の遷移:</strong> Codex/Geminiはクエリ検出で切替、ClaudeはJS制御＋URL更新のSPA的アプローチ。</li>
+          <li><strong>アクセシビリティ/セマンティクス:</strong> Codexは <code>aria-describedby</code> と <code>&lt;dl&gt;</code> を使用。Gemini/ClaudeはBootstrapのフォーム構造に準拠。</li>
+          <li><strong>フィールド設計:</strong> 住所は Codex/Claudeが <code>textarea</code>、Geminiは <code>input</code> で単行。</li>
+          <li><strong>補助UI:</strong> Codexはヘルプテキストと <code>&lt;noscript&gt;</code> を用意、Claudeは戻るボタン・URL反映で操作性を追加、Geminiはシンプルに徹する。</li>
+        </ul>
+      </section>
+
+      <section id="this-page" class="panel" style="margin-top:16px;">
+        <h2>この index.html について</h2>
+        <p>
+          このページ自体もコーディングエージェント（Codex CLI）で作成しています。<br />
+          LTでの投影を想定し、文字サイズ・コントラスト・プレビュー切替に配慮したシンプルな実装です。
+        </p>
+      </section>
+
+      <footer>
+        © exp-ai-form-design — docs/ を GitHub Pages で公開中
+      </footer>
+    </main>
+
+    <script>
+      (function () {
+        const iframe = document.getElementById('preview');
+        function setPreview(src) { iframe.src = src; }
+        document.addEventListener('click', (e) => {
+          const t = e.target;
+          if (t && t.matches('[data-preview]')) {
+            e.preventDefault();
+            setPreview(t.getAttribute('data-preview'));
+          }
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.target && (/input|textarea|select/i).test(e.target.tagName)) return;
+          if (e.key === '1') setPreview('./codex_cli/');
+          if (e.key === '2') setPreview('./gemini_cli/');
+          if (e.key === '3') setPreview('./claude_code/');
+        });
+      })();
+    </script>
+  </body>
+</html>
+
